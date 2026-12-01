@@ -1,7 +1,7 @@
 from django.db.models import QuerySet
 from django.core.paginator import Paginator
-from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.http import HttpRequest, HttpResponse, Http404
+from django.shortcuts import get_object_or_404, render
 
 from .forms import PropertyFilterForm
 from .models import Property, DealRequest
@@ -34,7 +34,8 @@ def property_list(request: HttpRequest) -> HttpResponse:
 
 
 def property_detail(request: HttpRequest, pk: int) -> HttpResponse:
-    ...
+    property = get_object_or_404(Property, pk=pk)
+    return render(request, 'properties/property_detail.html', context={'object': property})
 
 
 def my_properties(request: HttpRequest) -> HttpResponse:
