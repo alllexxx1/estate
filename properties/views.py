@@ -43,7 +43,7 @@ def property_detail(request: HttpRequest, pk: int) -> HttpResponse:
 
 @login_required
 def my_properties(request: HttpRequest) -> HttpResponse:
-    properties: QuerySet[Property] = Property.object.filter(owner=request.user)
+    properties: QuerySet[Property] = Property.objects.filter(owner=request.user)
     return render(request, 'properties/my_properties.html', context={'objects_list': properties})
 
 
@@ -78,7 +78,7 @@ def property_edit(request: HttpRequest, pk: int) -> HttpResponse:
 @login_required
 def property_delete(request: HttpRequest, pk: int) -> HttpResponse:
     property: Property = get_object_or_404(Property, pk=pk, owner=request.user)
-    if request.method.POST:
+    if request.method == 'POST':
         property.delete()
         redirect('properties:mine')
     return render(request, 'properties/property_confirm_delete.html', context={'object': property})
