@@ -80,7 +80,7 @@ def property_delete(request: HttpRequest, pk: int) -> HttpResponse:
     property: Property = get_object_or_404(Property, pk=pk, owner=request.user)
     if request.method == 'POST':
         property.delete()
-        redirect('properties:mine')
+        return redirect('properties:mine')
     return render(request, 'properties/property_confirm_delete.html', context={'object': property})
 
 
